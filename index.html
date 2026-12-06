@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carnival Booking</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff3e0;margin:0;padding:0;text-align:center}
+header{background:#ff5722;color:white;padding:30px 15px}
+header h1{margin:0;font-size:32px}
+header p{margin:5px 0}
+.container{max-width:500px;margin:20px auto;background:white;padding:20px;border-radius:15px;box-shadow:0 0 15px rgba(0,0,0,0.1)}
+input,select{width:90%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#25D366;color:white;border:none;padding:15px 25px;font-size:18px;border-radius:10px;cursor:pointer;width:95%}
+button:hover{background:#128C7E}
+.card{background:#fff8e1;padding:15px;margin:10px;border-radius:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎪 The Carnival 🎡</h1>
+<p>Fun • Food • Games • Rides</p>
+<p>Kurnool | Book Your Entry Now</p>
+</header>
+
+<div class="container">
+<h2>🎟️ Book Your Ticket</h2>
+<input type="text" id="name" placeholder="Your Name">
+<input type="tel" id="phone" placeholder="Your Phone Number">
+<select id="ticket">
+<option value="Single Entry - Rs.99">Single Entry - Rs.99</option>
+<option value="Family Pack (4 People) - Rs.299">Family Pack (4 People) - Rs.299</option>
+<option value="VIP Entry - Rs.499">VIP Entry - Rs.499</option>
+</select>
+<input type="date" id="date">
+<button onclick="bookNow()">Book on WhatsApp ✅</button>
+<p style="font-size:13px;color:#666">Clicking will open WhatsApp with your booking details</p>
+</div>
+
+<div class="container">
+<div class="card"><h3>🎢 Rides</h3><p>Giant Wheel, Bumper Cars, Horror House</p></div>
+<div class="card"><h3>🍔 Food Street</h3><p>Chat, Pizza, Ice Cream, Cotton Candy</p></div>
+<div class="card"><h3>🎮 Games</h3><p>Win Exciting Prizes Every Day!</p></div>
+</div>
+
+<script>
+function bookNow(){
+var name=document.getElementById('name').value;
+var phone=document.getElementById('phone').value;
+var ticket=document.getElementById('ticket').value;
+var date=document.getElementById('date').value;
+if(!name){alert('Please enter your name');return;}
+var msg="Hi! I want to book Carnival Ticket%0A%0AName: "+name+"%0APhone: "+phone+"%0ATicket: "+ticket+"%0ADate: "+date;
+window.open("https://wa.me/919049956789?text="+msg,"_blank");
+}
+</script>
+</body>
+</html>
